@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracious Garments – Men's Collection</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+     :root {
+      --gold: #c9a84c;
+      --dark: #1a1a1a;
+      --cream: #ebe7e2;
+      --accent: #8b2635;
+      --black: #0a0a0a;
+      --gold-light: #e8d5a3;
+      --charcoal: #1e1e1e;
+      --mid: #3a3a3a;
+      --soft: #888;
+      --border: rgba(201, 168, 76, 0.25);
+      --card-bg: #141414;
+      --white: #ffffff;
+      --red: #c0392b;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      padding: 18px 0;
+        letter-spacing: 2px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--white);
+      letter-spacing: 1px;
+    }
+
+    .logo-sub {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    nav {
+      background: var(--dark);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 8vh;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+    }
+
+    nav ul li a {
+      color: #ccc;
+      text-decoration: none;
+      padding: 24px 16px;
+      display: block;
+      font-size: .85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--gold);
+    }
+
+    nav ul li a.active {
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .hero-banner {
+      height: 400px;
+      background: linear-gradient(to right, #1a1a1a, #9c7e7e);
+      display: flex;
+      align-items: center;
+      padding: 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner img {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      object-fit: cover;
+      opacity: .4;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text p {
+      color: var(--gold);
+      font-size: .75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .hero-text span {
+      color: var(--gold);
+    }
+
+    .filter-bar {
+      background: #fff;
+      padding: 20px 40px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #eee;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid #ddd;
+      padding: 8px 20px;
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      transition: all .3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .products-section {
+      padding: 60px 40px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: #888;
+      margin-bottom: 40px;
+      font-size: .9rem;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #fff;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+      border: 1px solid #1a1a1a;
+      
+    }
+
+    .product-card:hover {
+      transform: translateY(-25px);
+     border: 2px solid var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .1);
+      border-radius: 15px;
+    }
+
+    .product-img {
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.05);
+      
+      
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .65rem;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      text-transform: uppercase;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-brand {
+      font-size: .7rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin: 6px 0 4px;
+    }
+
+    .product-desc {
+      color: #888;
+      font-size: .82rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-sm {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      font-size: .72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: 'Raleway', sans-serif;
+      text-decoration: none;
+      background: var(--gold);
+      color: var(--dark);
+      transition: all .3s;
+    }
+
+    .btn-sm:hover {
+      background: var(--dark);
+      color: var(--gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #777;
+      text-align: center;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    footer .foot-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    footer nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 14px;
+      font-size: .8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      
+    }
+
+    footer nav a:hover {
+      color: var(--gold);
+      border-bottom: 2px solid var(--accent);
+      
+    }
+
+
+    footer p {
+      margin-top: 24px;
+      font-size: .8rem;
+    }
+    .logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--black);
+    flex-shrink: 0;
+}
+  
+
+    @media (max-width: 768px) {
+      .hero-banner { height: 260px; padding: 0 24px; }
+      .hero-text h1 { font-size: 2.2rem; }
+      .filter-bar { padding: 16px; gap: 8px; }
+      .filter-btn { padding: 7px 14px; font-size: .72rem; }
+      .products-section { padding: 30px 16px; }
+    }
+    /* ===== HAMBURGER NAV ===== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      transition: all .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 16px; flex-wrap: wrap; }
+      .logo { font-size: 1.3rem; }
+      .hamburger { display: flex; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        background: #111;
+        padding: 10px 0;
+      }
+      nav ul.nav-open { display: flex; }
+      nav ul li a {
+        padding: 14px 20px;
+        border-bottom: 1px solid #2a2a2a;
+        font-size: .82rem;
+      }
+      nav ul li a.active {
+        border-bottom: 1px solid #2a2a2a !important;
+        border-left: 3px solid var(--gold);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">GG</div>
+      <div class="logo-text">
+        <span class="logo-name">Gracious</span>
+        <span class="logo-sub">Premium Garments</span>
+      </div>
+    </a>
+    <button class="hamburger" id="menuBtn" onclick="this.classList.toggle('open');document.getElementById('navMenu').classList.toggle('nav-open')" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="brands.html">Brands</a></li>
+      <li><a href="men.html" class="active">Men</a></li>
+      <li><a href="women.html">Women</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero-banner">
+    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800" alt="Men's Fashion" />
+    <div class="hero-text">
+      <p>2026 Collection</p>
+      <h1>Men's <span>Fashion</span><br />& Style</h1>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCat('all',this)">All</button>
+    <button class="filter-btn" onclick="filterCat('formal',this)">Formal</button>
+    <button class="filter-btn" onclick="filterCat('casual',this)">Casual</button>
+    <button class="filter-btn" onclick="filterCat('denim',this)">Denim</button>
+    <button class="filter-btn" onclick="filterCat('outerwear',this)">Outerwear</button>
+  </div>
+
+  <div class="products-section">
+    <div class="section-title">Men's Collection</div>
+    <p class="section-sub">Premium picks for the well-dressed man</p>
+    <div class="products-grid">
+
+      <div class="product-card" data-cat="formal">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=500"
+            alt="Shirt" /><span class="product-tag">Formal</span></div>
+        <div class="product-info">
+          <div class="product-brand">Van Heusen</div>
+          <div class="product-name">Classic Formal Shirt</div>
+          <div class="product-desc">Slim fit, wrinkle-resistant, 100% cotton</div>
+          <div class="product-price">PKR 3,500</div>
+          <a href="brands.html#vanheusen" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="formal">
+        <div class="product-img"><img src="./assets/Executive Blazer.jpg"
+            alt="Blazer" /><span class="product-tag">Formal</span></div>
+        <div class="product-info">
+          <div class="product-brand">Van Heusen</div>
+          <div class="product-name">Executive Blazer</div>
+          <div class="product-desc">Single-breasted blazer, modern lapels</div>
+          <div class="product-price">PKR 12,000</div>
+          <a href="brands.html#vanheusen" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="denim">
+        <div class="product-img"><img src="./assets/511 Slim Fit Jeans.webp"
+            alt="Jeans" /><span class="product-tag">Denim</span></div>
+        <div class="product-info">
+          <div class="product-brand">Levi's</div>
+          <div class="product-name">511 Slim Fit Jeans</div>
+          <div class="product-desc">Stretch denim, mid rise, slim through thigh</div>
+          <div class="product-price">PKR 6,200</div>
+          <a href="brands.html#levis" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="denim">
+        <div class="product-img"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"
+            alt="Wrangler" /><span class="product-tag">Denim</span></div>
+        <div class="product-info">
+          <div class="product-brand">Wrangler</div>
+          <div class="product-name">Regular Fit Jeans</div>
+          <div class="product-desc">Rugged cotton denim, classic cut</div>
+          <div class="product-price">PKR 5,500</div>
+          <a href="brands.html#wrangler" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="casual">
+        <div class="product-img"><img src="./assets/Smart Polo T-Shirt.webp"
+            alt="Polo" /><span class="product-tag">Casual</span></div>
+        <div class="product-info">
+          <div class="product-brand">Allen Solly</div>
+          <div class="product-name">Smart Polo T-Shirt</div>
+          <div class="product-desc">Pique cotton, ribbed collar</div>
+          <div class="product-price">PKR 2,800</div>
+          <a href="brands.html#allen" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="casual">
+        <div class="product-img"><img src="./assets/Classic Polo Shirt.jpg"
+            alt="USPA" /><span class="product-tag">Casual</span></div>
+        <div class="product-info">
+          <div class="product-brand">U.S. Polo Assn.</div>
+          <div class="product-name">Classic Polo Shirt</div>
+          <div class="product-desc">Moisture-wicking, embroidered logo</div>
+          <div class="product-price">PKR 3,100</div>
+          <a href="brands.html#uspa" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="outerwear">
+        <div class="product-img"><img src="./assets/Trucker Denim Jacket.jpg"
+            alt="Jacket" /><span class="product-tag">Outerwear</span></div>
+        <div class="product-info">
+          <div class="product-brand">Levi's</div>
+          <div class="product-name">Trucker Denim Jacket</div>
+          <div class="product-desc">Iconic denim jacket, adjustable waist tabs</div>
+          <div class="product-price">PKR 9,500</div>
+          <a href="brands.html#levis" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+      <div class="product-card" data-cat="outerwear">
+        <div class="product-img"><img src="./assets/Fleece Hoodie.webp"
+            alt="Hoodie" /><span class="product-tag">Outerwear</span></div>
+        <div class="product-info">
+          <div class="product-brand">U.S. Polo Assn.</div>
+          <div class="product-name">Fleece Hoodie</div>
+          <div class="product-desc">Soft fleece, kangaroo pocket, drawstring</div>
+          <div class="product-price">PKR 4,800</div>
+          <a href="brands.html#uspa" class="btn-sm">View Brand</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-logo">Gracious Garments</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="brands.html">Brands</a>
+      <a href="men.html">Men</a>
+      <a href="women.html">Women</a>
+      <a href="location.html">Location</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <p>© 2026 Gracious Garments. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function filterCat(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-card').forEach(c => {
+        if (cat === 'all' || c.dataset.cat === cat) c.classList.remove('hidden');
+        else c.classList.add('hidden');
+      });
+    }
+  </script>
+  <script>
+    // Close nav when a link is clicked on mobile
+    document.querySelectorAll('#navMenu a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('nav-open');
+        document.getElementById('menuBtn').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+
+</html>
